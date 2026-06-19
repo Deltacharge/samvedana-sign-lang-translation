@@ -1,0 +1,16 @@
+# Indian Sign Language – Python Backend Dependencies
+# Install with: pip3 install -r requirements.txt
+#
+# NOTE: mediapipe 0.10+ uses the Tasks API (not legacy mp.solutions).
+# The hand_landmarker.task model file must be present in the project root.
+# Download it with:
+#   wget "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task"
+
+Flask==3.1.2
+flask-cors==6.0.2
+mediapipe==0.10.35
+opencv-python==4.13.0.92
+numpy==2.4.4
+joblib==1.5.3
+scikit-learn==1.6.1
+gTTS==2.5.4

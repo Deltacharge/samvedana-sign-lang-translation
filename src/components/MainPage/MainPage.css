@@ -1,0 +1,246 @@
+/* ── MainPage ──────────────────────────────────────────────────────────────── */
+.main-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px 60px;
+  min-height: 100vh;
+  color: #f0ece3;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  padding: 60px 20px 30px;
+  animation: fadeInDown 0.8s ease-out both;
+}
+
+.header h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f5a623 0%, #ffd166 50%, #f5a623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  letter-spacing: 0.02em;
+}
+
+/* ── Content wrapper ─────────────────────────────────────────────────────── */
+.content {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  animation: fadeInUp 0.8s 0.15s ease-out both;
+}
+
+/* ── Start Camera Button ─────────────────────────────────────────────────── */
+.start-camera-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 44px;
+  font-size: 1.05rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #f5a623 0%, #d4881a 100%);
+  color: #0a0a0a;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(245, 166, 35, 0.45);
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.start-camera-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffd166 0%, #f5a623 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.start-camera-button:hover::before { opacity: 1; }
+
+.start-camera-button span,
+.start-camera-button > * { position: relative; z-index: 1; }
+
+.start-camera-button span { font-size: 1.4rem; }
+
+.start-camera-button:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 36px rgba(245, 166, 35, 0.55);
+}
+
+/* ── How It Works ──────────────────────────────────────────────────────────── */
+.how-it-works {
+  width: 100%;
+  padding: 44px 40px;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(245, 166, 35, 0.15);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.how-it-works:hover {
+  border-color: rgba(245, 166, 35, 0.35);
+  transform: translateY(-3px);
+}
+
+.how-it-works h2 {
+  font-size: 1.9rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #f5a623;
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.how-it-works > p {
+  font-size: 1rem;
+  color: #b0a890;
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+/* ── Steps ─────────────────────────────────────────────────────────────────── */
+.steps-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.step {
+  background: rgba(245, 166, 35, 0.06);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  padding: 28px 24px;
+  border-radius: 16px;
+  width: 200px;
+  text-align: center;
+  color: #f0ece3;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+.step:hover {
+  background: rgba(245, 166, 35, 0.12);
+  border-color: rgba(245, 166, 35, 0.45);
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(245, 166, 35, 0.18);
+}
+
+.step span {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.step h3 {
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #f5a623;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.step p {
+  font-size: 0.88rem;
+  color: #b0a890;
+  line-height: 1.6;
+}
+
+/* ── API Integration ──────────────────────────────────────────────────────── */
+.api-integration {
+  width: 100%;
+  padding: 44px 40px;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(245, 166, 35, 0.15);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.api-integration:hover {
+  border-color: rgba(245, 166, 35, 0.35);
+  transform: translateY(-3px);
+}
+
+.api-integration h2 {
+  font-size: 1.9rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #f5a623;
+  margin-bottom: 14px;
+}
+
+.api-integration p {
+  font-size: 1rem;
+  color: #b0a890;
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.api-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 32px;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  background: transparent;
+  color: #f5a623;
+  border: 2px solid #f5a623;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.api-button:hover {
+  background: #f5a623;
+  color: #0a0a0a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(245, 166, 35, 0.4);
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .steps-container { flex-direction: column; align-items: center; }
+  .step { width: 85%; }
+  .how-it-works, .api-integration { padding: 32px 24px; }
+}

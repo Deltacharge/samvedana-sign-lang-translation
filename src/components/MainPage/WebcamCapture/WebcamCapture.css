@@ -1,0 +1,188 @@
+/* ── WebcamCapture ─────────────────────────────────────────────────────────── */
+.webcam-container {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── Video feed ─────────────────────────────────────────────────────────── */
+video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid rgba(245, 166, 35, 0.25);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.6s ease-out both;
+  display: block;
+  background: #000;
+}
+
+/* ── Controls row ───────────────────────────────────────────────────────── */
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+}
+
+/* ── Language selector label ────────────────────────────────────────────── */
+.controls label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b0a890;
+}
+
+/* ── Language selector dropdown ─────────────────────────────────────────── */
+.language-selector {
+  padding: 10px 18px;
+  min-width: 220px;
+  background: rgba(20, 20, 20, 0.9);
+  border: 1.5px solid rgba(245, 166, 35, 0.35);
+  border-radius: 10px;
+  color: #f0ece3;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f5a623' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.language-selector:hover {
+  border-color: rgba(245, 166, 35, 0.65);
+}
+
+.language-selector:focus {
+  outline: none;
+  border-color: #f5a623;
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.2);
+}
+
+.language-selector option {
+  background: #111;
+  color: #f0ece3;
+}
+
+/* ── Prediction chip ────────────────────────────────────────────────────── */
+.prediction-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  background: rgba(245, 166, 35, 0.1);
+  border: 1.5px solid rgba(245, 166, 35, 0.4);
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f5a623;
+  animation: chipPop 0.3s cubic-bezier(.4,0,.2,1) both;
+  letter-spacing: 0.03em;
+}
+
+.prediction-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #b0a890;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes chipPop {
+  from { transform: scale(0.88); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ── Play Audio button ──────────────────────────────────────────────────── */
+.play-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #2d8c4e 0%, #1e6b39 100%);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(45, 140, 78, 0.4);
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+.play-audio-btn:hover {
+  background: linear-gradient(135deg, #34a85a 0%, #2d8c4e 100%);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(45, 140, 78, 0.55);
+}
+
+/* ── Sidebar (hidden once camera starts) ────────────────────────────────── */
+.sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.92);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(245, 166, 35, 0.15);
+  color: #f0ece3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 20px 0 0 20px;
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+.sidebar.show { transform: translateX(0); }
+.sidebar.hide { transform: translateX(-110%); }
+
+/* ── Spinner (if used) ──────────────────────────────────────────────────── */
+.loading-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(245, 166, 35, 0.15);
+  border-top-color: #f5a623;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .webcam-container { max-width: 98%; padding: 16px; }
+  .language-selector { min-width: 180px; }
+}

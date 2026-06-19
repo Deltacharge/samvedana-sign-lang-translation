@@ -1,0 +1,17 @@
+/* Global base — design tokens and typography live in Homepage.css */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Prevent Vite default button styles from overriding component buttons */
+button { font-family: inherit; }

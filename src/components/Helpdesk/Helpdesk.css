@@ -1,0 +1,90 @@
+/* ── Helpdesk Section ───────────────────────────────────────────────────── */
+.helpdesk-container {
+  position: relative;
+  z-index: 1;
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.helpdesk-container h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f5a623 0%, #ffd166 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 48px;
+}
+
+/* ── Sections grid ──────────────────────────────────────────────────────── */
+.helpdesk-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.helpdesk-sections section {
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(245, 166, 35, 0.15);
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.helpdesk-sections section:hover {
+  border-color: rgba(245, 166, 35, 0.4);
+  transform: translateY(-5px);
+}
+
+.helpdesk-sections h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f5a623;
+  letter-spacing: 0.02em;
+}
+
+.helpdesk-sections p {
+  font-size: 0.9rem;
+  color: #b0a890;
+  line-height: 1.65;
+}
+
+/* ── Section buttons ───────────────────────────────────────────────────── */
+.explore-button,
+.chat-button,
+.video-call-button,
+.resources-button {
+  margin-top: 6px;
+  padding: 10px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: transparent;
+  color: #f5a623;
+  border: 1.5px solid rgba(245, 166, 35, 0.45);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.explore-button:hover,
+.chat-button:hover,
+.video-call-button:hover,
+.resources-button:hover {
+  background: #f5a623;
+  color: #0a0a0a;
+  border-color: #f5a623;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 166, 35, 0.38);
+}
